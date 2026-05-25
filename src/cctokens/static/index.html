@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>cctokens — Claude Code token usage</title>
+<link rel="stylesheet" href="/static/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>cctokens</h1>
+  <div id="summary" class="summary">loading…</div>
+  <div id="live-indicator" class="live-indicator off" title="live tail">●</div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="window" class="active">Window</button>
+  <button data-tab="historical">Historical</button>
+  <button data-tab="live">Live</button>
+</nav>
+
+<section class="filters">
+  <label>Project
+    <select id="filter-project"><option value="">all</option></select>
+  </label>
+  <label>Model
+    <select id="filter-model"><option value="">all</option></select>
+  </label>
+  <label>Session
+    <select id="filter-session"><option value="">all</option></select>
+  </label>
+  <label class="window-only">Range
+    <select id="filter-range">
+      <option value="1">last 1 h</option>
+      <option value="2">last 2 h</option>
+      <option value="3">last 3 h</option>
+      <option value="4" selected>last 4 h</option>
+      <option value="6">last 6 h</option>
+      <option value="24">last 24 h</option>
+      <option value="72">last 3 d</option>
+      <option value="168">last 7 d</option>
+      <option value="720">last 30 d</option>
+    </select>
+  </label>
+  <label class="window-only">Auto-refresh
+    <select id="filter-autorefresh">
+      <option value="0">off</option>
+      <option value="5">5 s</option>
+      <option value="10" selected>10 s</option>
+      <option value="30">30 s</option>
+      <option value="60">60 s</option>
+    </select>
+  </label>
+  <button id="refresh">refresh</button>
+</section>
+
+<main>
+  <section id="view-window" class="view active">
+    <div class="kpis" id="kpis-window"></div>
+    <div class="chart-wrap"><canvas id="chart-window"></canvas></div>
+  </section>
+
+  <section id="view-historical" class="view">
+    <div class="kpis" id="kpis-historical"></div>
+    <div class="chart-wrap"><canvas id="chart-historical"></canvas></div>
+    <h3>Daily totals</h3>
+    <div class="chart-wrap small"><canvas id="chart-daily"></canvas></div>
+  </section>
+
+  <section id="view-live" class="view">
+    <div class="kpis" id="kpis-live"></div>
+    <div class="chart-wrap"><canvas id="chart-live"></canvas></div>
+    <h3>Recent events</h3>
+    <table id="live-events">
+      <thead><tr>
+        <th>time</th><th>project</th><th>model</th><th>input</th><th>output</th>
+        <th>cache write 5m</th><th>cache write 1h</th><th>cache read</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
